@@ -21,7 +21,6 @@
 # Set core applications and configure the system's search path for executables.
 # These are fundamental for defining your work environment.
 
-
 # Set the default terminal emulator.
 export TERMINAL='kitty'
 # Set the default web browser.
@@ -182,6 +181,7 @@ else
     alias ls='ls --color=auto'
     alias ll='ls -lh'
     alias la='ls -A'
+    alias cl='clear'
 fi
 
 alias grep='grep --color=auto'

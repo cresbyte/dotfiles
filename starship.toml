@@ -1,0 +1,213 @@
+add_newline = true
+
+# Main prompt format
+format = """
+[╭─](bold cyan)\
+$os\
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_commit\
+$git_status\
+$git_state\
+$python\
+$nodejs\
+$rust\
+$golang\
+$java\
+$kotlin\
+$ruby\
+$php\
+$docker_context\
+$kubernetes\
+$terraform\
+$aws\
+$gcloud\
+$azure\
+$package\
+$memory_usage\
+$battery\
+$line_break\
+[╰─](bold cyan)$character"""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+style = "bold cyan"
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only = " 󰌾"
+read_only_style = "bold red"
+truncation_symbol = "…/"
+
+[os]
+disabled = false
+format = "[$symbol]($style) "
+style = "bold white"
+
+[os.symbols]
+Arch = "[󰣇](bold purple)"
+Debian = "[](bold red)"
+Ubuntu = "[](bold orange)"
+Fedora = "[](bold blue)"
+Macos = "[](bold white)"
+Windows = "[](bold blue)"
+Linux = "[](bold yellow)"
+
+[username]
+show_always = false
+style_user = "bold yellow"
+style_root = "bold red"
+format = "[$user]($style)[@](bold white)"
+
+[hostname]
+ssh_only = true
+ssh_symbol = "󰣀 "
+format = "[$ssh_symbol$hostname]($style) "
+style = "bold green"
+trim_at = "."
+
+[git_branch]
+symbol = ""
+format = "\\([$symbol $branch]($style)\\) "
+style = "bold purple"
+truncation_length = 20
+truncation_symbol = "…"
+
+[git_commit]
+commit_hash_length = 7
+format = '[\($hash$tag\)]($style) '
+style = "bold green"
+only_detached = true
+tag_disabled = false
+tag_symbol = " 󰓹 "
+
+[git_status]
+style = "bold yellow"
+format = "([$all_status$ahead_behind]($style)) "
+conflicted = "⚔️ ${count} "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked = "?${count} "
+stashed = "📦${count} "
+modified = "!${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+
+[git_state]
+format = '([$state( $progress_current/$progress_total)]($style)) '
+style = "bold yellow"
+rebase = "REBASING"
+merge = "MERGING"
+revert = "REVERTING"
+cherry_pick = "CHERRY-PICKING"
+bisect = "BISECTING"
+am = "AM"
+am_or_rebase = "AM/REBASE"
+
+[python]
+symbol = ""
+format = '([${symbol} ${pyenv_prefix}(${version} )(\($virtualenv\) )]($style))'
+style = "bold yellow"
+pyenv_version_name = false
+pyenv_prefix = "pyenv "
+
+[nodejs]
+symbol = ""
+format = "([$symbol ($version )]($style))"
+style = "bold green"
+detect_extensions = ["js", "mjs", "cjs", "ts", "mts", "cts"]
+
+[rust]
+symbol = ""
+format = "([$symbol ($version )]($style))"
+style = "bold red"
+
+[golang]
+symbol = ""
+format = "([$symbol ($version )]($style))"
+style = "bold cyan"
+
+[java]
+symbol = ""
+format = "([$symbol ($version )]($style))"
+style = "bold red"
+
+[kotlin]
+symbol = ""
+format = "([$symbol ($version )]($style))"
+style = "bold purple"
+
+[ruby]
+symbol = ""
+format = "([$symbol ($version )]($style))"
+style = "bold red"
+
+[php]
+symbol = ""
+format = "([$symbol ($version )]($style))"
+style = "bold purple"
+
+[docker_context]
+symbol = ""
+format = "([$symbol $context]($style)) "
+style = "bold blue"
+only_with_files = true
+
+[kubernetes]
+symbol = "󱃾"
+format = '([$symbol $context( \($namespace\))]($style)) '
+style = "bold blue"
+disabled = false
+
+[terraform]
+symbol = "󱁢"
+format = "([$symbol $workspace]($style)) "
+style = "bold purple"
+
+[aws]
+symbol = ""
+format = '([$symbol ($profile )(\($region\) )]($style))'
+style = "bold yellow"
+
+[gcloud]
+symbol = "󱇶"
+format = '([$symbol $account(@$domain)(\($region\))]($style)) '
+style = "bold blue"
+
+[azure]
+symbol = "󰠅"
+format = "([$symbol ($subscription)]($style)) "
+style = "bold blue"
+
+[package]
+symbol = "󰏗"
+format = "([$symbol $version]($style)) "
+style = "bold dimmed white"
+display_private = false
+
+[memory_usage]
+disabled = false
+threshold = 75
+symbol = "󰍛"
+format = "($symbol [$ram_pct]($style)) "
+style = "bold dimmed red"
+
+[battery]
+disabled = true
+
+[line_break]
+disabled = false
+
+[cmd_duration]
+disabled = true
+
+[time]
+disabled = true
